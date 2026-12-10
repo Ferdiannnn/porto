@@ -496,11 +496,12 @@ body:has(.project-dialog[open]) { overflow: hidden; }
 @media (max-width: 680px) {
   [id] { scroll-margin-top: 117px; }
   .header-inner { grid-template-columns: 1fr auto; column-gap: 12px; min-height: 0; padding-top: 11px; }
+  .header-inner > .wordmark { grid-area: 1 / 1; }
   .header-actions { display: contents; }
   .main-nav { grid-area: 2 / 1; gap: clamp(13px, 4vw, 26px); }
   .main-nav a { display: inline-flex; align-items: center; min-height: 46px; }
   .language-switch { grid-area: 2 / 2; justify-self: end; }
-  .header-contact { grid-area: 1 / 2; min-height: 38px; padding: 0 10px; }
+  .header-contact { grid-area: 1 / 1 / 2 / -1; min-height: 38px; padding: 0 10px; }
 }
 
 @media (max-width: 620px) {
