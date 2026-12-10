@@ -44,6 +44,7 @@ export const en = {
   projects: {
     title: "Selected Projects",
     description: "Three concepts covering web apps, mobile apps, and API integrations.",
+    githubLink: "View Repositories on GitHub",
     filterLabel: "Filter projects",
     all: "All",
     shownOne: "project displayed",

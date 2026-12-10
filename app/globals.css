@@ -258,6 +258,7 @@ svg { flex: none; }
 }
 
 .projects-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 29px; }
+.github-link { margin-top: 16px; }
 
 .filters {
   display: flex;

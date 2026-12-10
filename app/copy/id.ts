@@ -46,6 +46,7 @@ export const id: typeof en = {
   projects: {
     title: "Proyek Pilihan",
     description: "Tiga konsep untuk kebutuhan web, mobile, dan integrasi API.",
+    githubLink: "Lihat Repositori di GitHub",
     filterLabel: "Filter proyek",
     all: "Semua",
     shownOne: "proyek ditampilkan",

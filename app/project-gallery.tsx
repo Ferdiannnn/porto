@@ -119,6 +119,9 @@ export function ProjectGallery({ text }: { text: ProjectCopy }) {
         <div className="section-heading">
           <h2 id="projects-title">{text.title}</h2>
           <p>{text.description}</p>
+          <a className="button button-secondary github-link" href="https://github.com/Ferdiannnn">
+            {text.githubLink} <Icon name="up-right" size={16} />
+          </a>
         </div>
         <div className="filters" role="group" aria-label={text.filterLabel}>
           {categories.map((item) => (
