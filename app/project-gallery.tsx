@@ -6,101 +6,40 @@ import { Icon } from "./icons";
 
 const projects = [
   {
-    id: "stock",
-    name: "StockPilot",
+    id: "language",
+    name: "Belajar Bahasa",
     category: "Web",
-    stack: ["Laravel", "Next.js"],
+    stack: ["Next.js", "TypeScript", "Supabase"],
+    repository: "https://github.com/Ferdiannnn/jsbelajarbahasa",
   },
   {
-    id: "route",
-    name: "RuteKirim",
+    id: "finance",
+    name: "Catat Keuangan",
     category: "Mobile",
-    stack: ["Flutter", "REST API"],
+    stack: ["Flutter", "Dart", "SQLite"],
+    repository: "https://github.com/Ferdiannnn/catatkeuangan",
   },
   {
-    id: "bridge",
-    name: "OrderBridge",
+    id: "commerce",
+    name: "E-commerce API",
     category: "API",
-    stack: ["Express.js", "REST API"],
+    stack: ["Laravel", "PHP", "REST API"],
+    repository: "https://github.com/Ferdiannnn/EcommerceAPILaravel",
+  },
+  {
+    id: "nusantara",
+    name: "Nusantara API",
+    category: "API",
+    stack: ["Express.js", "Prisma", "PostgreSQL"],
+    repository: "https://github.com/Ferdiannnn/nusantara",
   },
 ] as const;
 
 const categories = ["all", "Web", "Mobile", "API"] as const;
+const categoryIcons = { Web: "screen", Mobile: "phone", API: "code" } as const;
 
 type Project = (typeof projects)[number];
 type ProjectCopy = PortfolioCopy["projects"];
-
-function ProjectArtwork({ project, text }: { project: Project; text: ProjectCopy }) {
-  if (project.id === "stock") {
-    const preview = text.stockPreview;
-    return (
-      <div className="project-art stock-art" aria-hidden="true">
-        <div className="mini-dashboard">
-          <div className="mini-browser"><i /><i /><i /><span>StockPilot</span></div>
-          <div className="dashboard-body">
-            <div className="dashboard-sidebar">
-              <b>◈ StockPilot</b>
-              {preview.navigation.map((label) => <span key={label}>{label}</span>)}
-            </div>
-            <div className="dashboard-main">
-              <b>{preview.title}</b>
-              <table className="mini-inventory">
-                <thead><tr>{preview.columns.map((label) => <th key={label}>{label}</th>)}</tr></thead>
-                <tbody>
-                  {preview.rows.map(([item, location, status]) => (
-                    <tr key={item}><td>{item}</td><td>{location}</td><td>{status}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (project.id === "route") {
-    const preview = text.routePreview;
-    return (
-      <div className="project-art route-art" aria-hidden="true">
-        <div className="mini-phone phone-rear">
-          <div className="phone-top">{preview.map}</div>
-          <div className="mini-map"><i /><i /><i /></div>
-        </div>
-        <div className="mini-phone phone-front">
-          <div className="phone-top">RuteKirim</div>
-          <div className="phone-content">
-            <small>{preview.today}</small>
-            <b>{preview.deliveries}</b>
-            <div className="phone-summary">{preview.stops} <span>↗</span></div>
-            <div className="phone-item"><i /> Jl. Melati 12 <small>{preview.inTransit}</small></div>
-            <div className="phone-item"><i /> Jl. Kenanga 8 <small>{preview.pending}</small></div>
-            <div className="phone-item"><i /> Jl. Anggrek 24 <small>{preview.pending}</small></div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="project-art bridge-art" aria-hidden="true">
-      <div className="mini-terminal">
-        <div className="mini-browser"><i /><i /><i /><span>OrderBridge API</span></div>
-        <div className="terminal-body">
-          <span className="terminal-request"><b>POST</b> /v1/orders</span>
-          <span className="terminal-status">201 Created</span>
-          <div className="terminal-code">
-            {"{"}<br />
-            &nbsp; <i>&quot;id&quot;</i>: <strong>&quot;ord_8f24&quot;</strong>,<br />
-            &nbsp; <i>&quot;status&quot;</i>: <strong>&quot;received&quot;</strong>,<br />
-            &nbsp; <i>&quot;source&quot;</i>: <strong>&quot;storefront&quot;</strong><br />
-            {"}"}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function ProjectGallery({ text }: { text: ProjectCopy }) {
   const [category, setCategory] = useState<(typeof categories)[number]>("all");
@@ -135,23 +74,37 @@ export function ProjectGallery({ text }: { text: ProjectCopy }) {
         {visibleProjects.length} {visibleProjects.length === 1 ? text.shownOne : text.shownMany}
       </p>
       <div className="project-grid">
-        {visibleProjects.map((project) => (
-          <article className="project-card" key={project.id}>
-            <ProjectArtwork project={project} text={text} />
-            <div className="project-body">
-              <p className="project-type">{project.category} / {text.items[project.id].type}</p>
-              <h3>
-                <button className="project-button" type="button" onClick={() => setSelected(project)} aria-haspopup="dialog">
-                  {project.name}<span className="project-arrow"><Icon name="up-right" size={19} /></span>
-                </button>
+        {visibleProjects.map((project) => {
+          const projectText = text.items[project.id];
+
+          return (
+            <article className="project-card" key={project.id} aria-labelledby={`project-${project.id}`}>
+              <h3 className="project-title" id={`project-${project.id}`}>
+                <Icon name={categoryIcons[project.category]} />
+                {project.name}
               </h3>
-              <p className="project-description">{text.items[project.id].description}</p>
+              <p className="project-type">{projectText.type}</p>
+              <p className="project-description">{projectText.description}</p>
               <ul className="tags" aria-label={text.technologies}>
                 {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
-            </div>
-          </article>
-        ))}
+              <div className="project-actions">
+                <a className="button button-outline" href={project.repository} aria-label={`${text.repository} · ${project.name}`}>
+                  {text.repository} <Icon name="up-right" size={16} />
+                </a>
+                <button
+                  className="button button-secondary"
+                  type="button"
+                  aria-label={`${text.details} · ${project.name}`}
+                  aria-haspopup="dialog"
+                  onClick={() => setSelected(project)}
+                >
+                  {text.details}
+                </button>
+              </div>
+            </article>
+          );
+        })}
       </div>
       <dialog
         className="project-dialog"
@@ -164,11 +117,8 @@ export function ProjectGallery({ text }: { text: ProjectCopy }) {
           <form method="dialog"><button className="dialog-close" aria-label={text.close}><Icon name="close" /></button></form>
           {selected && detail && (
             <>
-              <p className="eyebrow">{text.concept} · {selected.category}</p>
               <h2 id="project-detail-title">{selected.name}</h2>
               <p>{detail.description}</p>
-              <h3>{text.problem}</h3>
-              <p>{detail.problem}</p>
               <h3>{text.approach}</h3>
               <p>{detail.approach}</p>
               <h3>{text.features}</h3>
@@ -176,6 +126,11 @@ export function ProjectGallery({ text }: { text: ProjectCopy }) {
               <ul className="tags" aria-label={text.technologies}>
                 {selected.stack.map((technology) => <li key={technology}>{technology}</li>)}
               </ul>
+              <div className="project-actions">
+                <a className="button button-outline" href={selected.repository}>
+                  {text.repository} <Icon name="up-right" size={16} />
+                </a>
+              </div>
             </>
           )}
         </div>
