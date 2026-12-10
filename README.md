@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portofolio Ferdian
 
-## Getting Started
+Portofolio freelance full-stack developer dalam bahasa Inggris dan Indonesia. Situs menampilkan layanan pengembangan web, mobile, dan REST API, galeri konsep proyek, proses kerja, dan formulir untuk menyiapkan brief.
 
-First, run the development server:
+## Menjalankan secara lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [localhost:3000](http://localhost:3000) untuk versi bahasa Inggris atau [localhost:3000/id](http://localhost:3000/id) untuk versi bahasa Indonesia. Pilihan EN/ID di navigasi membuka URL bahasa yang dipilih, sehingga bahasa tetap sama ketika halaman dimuat ulang atau tautannya dibagikan.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Kontak dan isi portofolio
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Atur `PORTFOLIO_EMAIL` ke alamat email bisnis Anda di `.env.local`, lalu mulai ulang server. Untuk deployment, atur variabel yang sama di lingkungan build. Setelah variabel aktif, bagian kontak menampilkan alamat tersebut dan calon klien bisa membuka aplikasi email dengan brief yang sudah terisi. Pengunjung juga bisa menyalin brief dari halaman.
 
-## Learn More
+Teks layanan, proyek, dan formulir tersimpan di [app/copy/en.ts](app/copy/en.ts) dan [app/copy/id.ts](app/copy/id.ts). Ketiga entri yang ditampilkan oleh [app/project-gallery.tsx](app/project-gallery.tsx) merupakan konsep. Saat proyek nyata siap ditampilkan, isi entri dengan kontribusi Anda, tangkapan layar, dan tautan demo atau repositori yang bisa dibagikan.
 
-To learn more about Next.js, take a look at the following resources:
+Ilustrasi [full-stack-hero.webp](public/full-stack-hero.webp) dibuat dengan ImageGen bawaan. Prompt yang digunakan tercantum di bawah.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> Use case: stylized-concept. Create a single landscape 4:3 website hero illustration for an understated premium full-stack engineering portfolio. Center a large exploded isometric stack of three aligned translucent square circuit boards viewed from a 3/4 top-down angle. Floating top board features an etched coding glyph </> formed from geometric luminous strokes; middle plate is intricate graphite circuitry with small lime highlights; lower layer a wider near-black square base floating over a faint PCB grid. The three slabs are distinct, separated by air, linked by thin vertical light trails. Accent exactly acidic spring lime #baf765 for precision edges, a few pinpoint nodes and reflections. Graphite-black background #0c0e0d, fully fades to that solid color toward all four edges, vignette. Restrained cinematic 3D product render, sophisticated and believable black glass and etched metal, small thin circuit traces connecting outwards, crisp fine detail, controlled green glow; dark charcoal predominates. Keep the illustration centered with room around every board for responsive cropping. No humans, no other objects, no words, no labels, no numbers, no branding, no watermarks, no purple or blue.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Memeriksa perubahan
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
