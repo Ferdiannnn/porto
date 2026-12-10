@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useAnimate } from "motion/react-mini";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { PortfolioCopy } from "./copy";
 import { Icon } from "./icons";
 
@@ -37,24 +38,53 @@ const projects = [
 
 const categories = ["all", "Web", "Mobile", "API"] as const;
 const categoryIcons = { Web: "screen", Mobile: "phone", API: "code" } as const;
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 type Project = (typeof projects)[number];
 type ProjectCopy = PortfolioCopy["projects"];
 
+function subscribeToReducedMotion(onChange: () => void) {
+  const media = window.matchMedia(reducedMotionQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia(reducedMotionQuery).matches;
+}
+
 export function ProjectGallery({ text }: { text: ProjectCopy }) {
   const [category, setCategory] = useState<(typeof categories)[number]>("all");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [scope, animate] = useAnimate<HTMLElement>();
+  const reduceMotion = useSyncExternalStore(subscribeToReducedMotion, prefersReducedMotion, () => true);
+  const previousCategory = useRef(category);
   const dialog = useRef<HTMLDialogElement>(null);
   const visibleProjects = projects.filter((project) => category === "all" || category === project.category);
   const detail = selected && text.items[selected.id];
 
   useEffect(() => {
-    if (selected) dialog.current?.showModal();
-  }, [selected]);
+    if (previousCategory.current === category) return;
+    previousCategory.current = category;
+    if (reduceMotion) return;
+
+    const animation = animate(".project-grid", { opacity: [0.6, 1] }, { duration: 0.18, ease: "easeOut" });
+    return () => animation.cancel();
+  }, [animate, category, reduceMotion]);
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (!selected || !element) return;
+    if (!element.open) element.showModal();
+    if (reduceMotion) return;
+
+    const animation = animate(".dialog-content", { opacity: [0.6, 1] }, { duration: 0.18, ease: "easeOut" });
+    return () => animation.cancel();
+  }, [animate, selected, reduceMotion]);
 
   return (
-    <section id="proyek" className="shell section-block projects" aria-labelledby="projects-title">
-      <div className="projects-heading">
+    <section id="proyek" className="shell section-block projects" aria-labelledby="projects-title" ref={scope}>
+      <div className="projects-heading" data-scroll-reveal>
         <div className="section-heading">
           <h2 id="projects-title">{text.title}</h2>
           <p>{text.description}</p>
@@ -110,6 +140,7 @@ export function ProjectGallery({ text }: { text: ProjectCopy }) {
         className="project-dialog"
         ref={dialog}
         aria-labelledby="project-detail-title"
+        data-lenis-prevent
         onClose={() => setSelected(null)}
         onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
       >

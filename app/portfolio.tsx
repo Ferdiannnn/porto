@@ -95,7 +95,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
         </section>
 
         <section className="tech-strip" aria-labelledby="tech-title">
-          <div className="shell tech-inner">
+          <div className="shell tech-inner" data-scroll-reveal>
             <h2 id="tech-title" className="eyebrow tech-heading">{text.techStack}</h2>
             <ul className="tech-list">
               {technologies.map((technology) => (
@@ -109,12 +109,12 @@ export function Portfolio({ locale }: { locale: Locale }) {
 
         <section id="layanan" className="services section-block" aria-labelledby="services-title">
           <div className="shell">
-            <div className="section-heading">
+            <div className="section-heading" data-scroll-reveal>
               <h2 id="services-title">{text.servicesTitle}</h2>
             </div>
             <div className="service-grid">
               {services.map((service) => (
-                <article className="service-card" key={service.id}>
+                <article className="service-card" key={service.id} data-scroll-reveal>
                   <span className="service-icon"><Icon name={service.icon} size={24} /></span>
                   <h3>{text.services[service.id].title}</h3>
                   <p>{text.services[service.id].description}</p>
@@ -126,11 +126,11 @@ export function Portfolio({ locale }: { locale: Locale }) {
         </section>
 
         <section id="tentang" className="shell section-block about" aria-labelledby="about-title">
-          <div className="section-heading">
+          <div className="section-heading" data-scroll-reveal>
             <h2 id="about-title">{text.aboutTitle}</h2>
             <p>{text.about}</p>
           </div>
-          <ol className="process-list" aria-label={text.processLabel}>
+          <ol className="process-list" aria-label={text.processLabel} data-scroll-reveal>
             {text.workSteps.map(({ title, description }, index) => (
               <li key={title}>
                 <span className="process-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -142,7 +142,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
 
         <section id="kontak" className="contact section-block" aria-labelledby="contact-title">
           <div className="shell contact-inner">
-            <div className="section-heading">
+            <div className="section-heading" data-scroll-reveal>
               <h2 id="contact-title">{text.contactTitle}<br /><em>{text.contactInvitation}</em></h2>
               <p>{text.contactDescription}</p>
               {email && (
