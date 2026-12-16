@@ -56,6 +56,12 @@ export const en = {
     approach: "Implementation",
     features: "Key Features",
     items: {
+      Desktop: {
+        type: "Desktop app",
+        description: "A Windows desktop widget for news summaries, weather, and calendar information.",
+        approach: "The Rust app fetches data from public APIs and displays it in a customizable Windows widget.",
+        features: ["Clock and date", "Spotify integration for the currently playing track", "News summaries"],
+      },
       language: {
         type: "Language-learning web app",
         description: "Practice language questions by chapter, review scores, and track progress in a web app.",

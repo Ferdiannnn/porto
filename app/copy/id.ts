@@ -58,6 +58,12 @@ export const id: typeof en = {
     approach: "Implementasi",
     features: "Fitur Utama",
     items: {
+      Desktop: {
+        type: "Aplikasi desktop",
+        description: "Widget desktop untuk menampilkan ringkasan berita, cuaca, dan kalender di Windows.",
+        approach: "Aplikasi Rust menampilkan ringkasan berita, cuaca, dan kalender di Windows. Data diambil dari API publik dan ditampilkan di widget yang dapat disesuaikan.",
+        features: ["Jam dan tanggal", "Terhubung dengan spotify untuk menampilkan lagu yang sedang diputar", "Ringkasan berita"],
+      },
       language: {
         type: "Aplikasi web belajar bahasa",
         description: "Aplikasi web untuk berlatih soal bahasa per bab, meninjau skor, dan memantau kemajuan belajar.",

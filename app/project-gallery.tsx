@@ -7,7 +7,7 @@ import { Icon } from "./icons";
 
 const projects = [
     {
-    id: "language",
+    id: "Desktop",
     name: "Kilasify Desktop Widget",
     category: "Desktop",
     stack: ["Rust", "Windows"],
