@@ -45,6 +45,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
             <a href="#proyek">{text.projectsLink}</a>
             <a href="#layanan">{text.servicesLink}</a>
             <a href="#tentang">{text.aboutLink}</a>
+            <Link href="/kilasify" hrefLang="id">Kilasify</Link>
           </nav>
           <div className="header-actions">
             <nav className="language-switch" aria-label={text.languageLabel}>

@@ -6,6 +6,13 @@ import type { PortfolioCopy } from "./copy";
 import { Icon } from "./icons";
 
 const projects = [
+    {
+    id: "language",
+    name: "Kilasify Desktop Widget",
+    category: "Desktop",
+    stack: ["Rust", "Windows"],
+    repository: "https://github.com/Ferdiannnn/Kilasify---widget-desktop",
+  },
   {
     id: "language",
     name: "Belajar Bahasa",
@@ -36,8 +43,8 @@ const projects = [
   },
 ] as const;
 
-const categories = ["all", "Web", "Mobile", "API"] as const;
-const categoryIcons = { Web: "screen", Mobile: "phone", API: "code" } as const;
+const categories = ["all", "Web", "Mobile", "API", "Desktop"] as const;
+const categoryIcons = { Web: "screen", Mobile: "phone", API: "code", Desktop: "screen" } as const;
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
 type Project = (typeof projects)[number];
